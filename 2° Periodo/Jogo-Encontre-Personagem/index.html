@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encontre o Personagem</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topo">
+      <div class="marca">
+        <h1><span>Encontre</span> <span>o Personagem</span></h1>
+        <span id="cenario-nome" class="cena-chip">Parque da Cidade</span>
+      </div>
+
+      <div class="procurado" aria-live="polite">
+        <div class="procurado-foto"><img id="target-img" src="assets/stickers/tralalero_v0.png" alt="Personagem alvo" /></div>
+        <div class="procurado-texto">
+          <span class="procurado-titulo">Procurado</span>
+          <strong id="target-name">Tralalero Tralala</strong>
+          <span class="procurado-dica">Cor trocada é impostor</span>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="medidor"><span>Fase</span><strong id="fase-atual">1</strong></div>
+        <div class="medidor"><span>Pontos</span><strong id="pontuacao">0</strong></div>
+        <div class="medidor"><span>Recorde</span><strong id="recorde">0</strong></div>
+        <div class="medidor" id="box-combo"><span>Combo</span><strong id="combo">x1</strong></div>
+      </div>
+    </header>
+
+    <main class="palco">
+      <div class="barra-tempo" aria-hidden="true"><div id="barra-tempo-fill"></div></div>
+      <div class="status">
+        <div id="vidas" class="vidas" aria-label="Vidas"></div>
+        <div id="box-tempo" class="tempo"><span>Tempo</span><strong id="tempo">35s</strong></div>
+      </div>
+
+      <div id="tabuleiro" class="tabuleiro" role="application" aria-label="Área do jogo Encontre o Personagem">
+        <div id="hint-highlight" class="dica-anel hidden"></div>
+        <div id="escuro" class="escuro hidden"></div>
+      </div>
+
+      <div id="fase-banner" class="fase-banner hidden">
+        <div class="fase-banner-card">
+          <strong id="banner-fase">Fase 1</strong>
+          <span id="banner-cena">Parque da Cidade</span>
+          <em id="banner-tag"></em>
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="modal">
+          <div class="modal-elenco" id="modal-elenco" aria-hidden="true"></div>
+          <h2 id="modal-titulo">Ache o personagem certo</h2>
+          <p id="modal-texto">Ele está escondido no meio de uma multidão e de impostores com a cor trocada.</p>
+          <ul id="modal-regras" class="regras">
+            <li>Clique só no desenho do personagem procurado.</li>
+            <li>Erro tira tempo e zera o combo. Tempo esgotado tira uma vida.</li>
+            <li>A cada fase tem mais gente, menos tempo e mais movimento.</li>
+            <li>Em algumas fases acontece um apagão: só a lanterna ilumina.</li>
+          </ul>
+          <div id="modal-resumo" class="modal-resumo hidden"></div>
+          <button id="btn-comecar" class="btn btn-principal btn-grande" type="button">Começar</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="controles">
+      <div class="dificuldade" role="radiogroup" aria-label="Dificuldade" id="grupo-dificuldade">
+        <button type="button" class="seg" role="radio" data-d="facil" aria-checked="false">Fácil</button>
+        <button type="button" class="seg" role="radio" data-d="medio" aria-checked="true">Médio</button>
+        <button type="button" class="seg" role="radio" data-d="dificil" aria-checked="false">Difícil</button>
+        <button type="button" class="seg" role="radio" data-d="insano" aria-checked="false">Insano</button>
+      </div>
+
+      <div class="acoes">
+        <button id="btn-dica" class="btn" type="button">Dica <b id="dicas-restantes">2</b></button>
+        <button id="btn-pausa" class="btn" type="button">Pausar</button>
+        <button id="btn-som" class="btn" type="button">Efeitos: sim</button>
+        <button id="btn-musica" class="btn" type="button">Música: sim</button>
+        <button id="btn-reiniciar" class="btn btn-principal" type="button">Novo jogo</button>
+      </div>
+    </section>
+
+    <p class="rodape"><span id="feedback-msg">Achar rápido rende bônus. Acertos seguidos rendem combo.</span></p>
+  </div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
